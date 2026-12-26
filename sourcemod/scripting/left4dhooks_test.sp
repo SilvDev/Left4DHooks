@@ -18,7 +18,7 @@
 
 
 
-#define PLUGIN_VERSION		"1.175"
+#define PLUGIN_VERSION		"1.176"
 
 /*=======================================================================================
 	Plugin Info:
@@ -5976,7 +5976,7 @@ public Action L4D2_CGasCan_EventKilled(int gascan, int &inflictor, int &attacker
 
 	// Change attacker
 	/*
-	int bot = GetRandomSurvivor(1, 1);
+	int bot = GetRandomSurvivor(1, 1); // Set to 0 if you don't want to credit someone
 	inflictor = bot;
 	attacker = bot;
 	return Plugin_Changed;
@@ -7185,7 +7185,7 @@ public void L4D_OnIncapacitated_PostHandled(int client, int inflictor, int attac
 		if( called == 0 ) g_iForwards++;
 		called++;
 
-		ForwardCalled("\"L4D_OnIncapacitated_PostHandled\" %d (%N). Inf=%d. Att=%d. Dmg: %f. DmgType: %d. Weapon: %d", client, client, inflictor, attacker, damage, damagetype);
+		ForwardCalled("\"L4D_OnIncapacitated_PostHandled\" %d (%N). Inf=%d. Att=%d. Dmg: %f. DmgType: %d. Weapon: %d", client, client, inflictor, attacker, damage, damagetype, weapon);
 	}
 }
 

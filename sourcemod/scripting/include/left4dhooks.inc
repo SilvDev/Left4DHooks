@@ -1533,9 +1533,9 @@ forward void L4D_OnSpawnSpecial_PostHandled(int client, int zombieClass, const f
  * @brief Called whenever ZombieManager::SpawnTank(Vector&,QAngle&) is invoked
  * @remarks Not invoked if z_spawn tank is used and it gives a ghosted/dead player tank
  * @remarks This sometimes triggers every frame or so, in L4D2 "c7m3_port" map on Windows, after leaving the saferoom in Versus
+ * @remarks `*_Pre` forward: Vector is null in l4d1 linux
  * @remarks `*_Post` forward will not trigger if the relative pre-hook forward has been blocked with Plugin_Handled
  * @remarks `*_PostHandled` forward will ONLY trigger if the relative pre-hook forward has been blocked with Plugin_Handled
- * @remarks `*_Pre` forward: Vector is null in l4d1 linux
  *
  * @param vecPos		Vector coordinate where tank is spawned
  * @param vecAng		QAngle where tank will be facing
@@ -1549,9 +1549,9 @@ forward void L4D_OnSpawnTank_PostHandled(int client, const float vecPos[3], cons
 /**
  * @brief Called whenever ZombieManager::SpawnWitch(Vector&,QAngle&) is invoked
  * @brief Called when a Witch spawns
+ * @remarks `*_Pre` forward: Vector is null in l4d1 linux
  * @remarks `*_Post` forward will not trigger if the relative pre-hook forward has been blocked with Plugin_Handled
  * @remarks `*_PostHandled` forward will ONLY trigger if the relative pre-hook forward has been blocked with Plugin_Handled
- * @remarks `*_Pre` forward: Vector is null in l4d1 linux
  *
  * @param vecPos		Vector coordinate where witch is spawned
  * @param vecAng		QAngle where witch will be facing
@@ -2507,7 +2507,7 @@ forward void L4D2_OnPounceOrLeapStumble_PostHandled(int victim, int attacker);
  * @param victim		Client index of the victim
  * @param reason		The Knockdown reason type. 1=Hunter lunge, 2=Tank rock, 3=Charger impact
  *
- * @return				Plugin_Handled to block fling, Plugin_Continue to allow
+ * @return				Plugin_Handled to block fling (no affect on Hunter), Plugin_Continue to allow
  **/
 forward Action L4D_OnKnockedDown(int client, int reason);
 forward void L4D_OnKnockedDown_Post(int client, int reason);
@@ -4801,7 +4801,7 @@ native void L4D_ReplaceTank(int tank, int newtank);
  *
  * @return			Entity index of the spawned tank
  */
-native int L4D2_SpawnTank(const float vecPos[3], const float vecAng[3]);
+native int L4D2_SpawnTank(const float vecPos[3], const float vecAng[3], bool forced = false);
 
 /**
  * @brief Calls ZombieManager::SpawnSpecial(ZombieClassType,Vector&,QAngle&)
@@ -4809,6 +4809,7 @@ native int L4D2_SpawnTank(const float vecPos[3], const float vecAng[3]);
  *
  * @param vecPos	Vector coordinate where the SI will be spawned
  * @param vecAng	QAngle where the SI will be facing
+ * @param forced	False = director can block spawning. True = director is forced to allow tank spawning
  *
  * @return			Entity index of the spawned SI
  */

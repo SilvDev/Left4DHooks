@@ -3399,8 +3399,20 @@ int Native_ZombieManager_SpawnTank(Handle plugin, int numParams) // Native "L4D2
 	GetNativeArray(1, vPos, sizeof(vPos));
 	GetNativeArray(2, vAng, sizeof(vAng));
 
+	bool forced;
+	if( numParams > 2 )
+	{
+		forced = GetNativeCell(3);
+	}
+
+	if( forced ) StoreToAddress(g_pZombieManager_SpawnTank + view_as<Address>(g_iOff_ZombieManager_SpawnTank), 0xEB, NumberType_Int8); // Patch director blocking spawning
+
 	//PrintToServer("#### CALL g_hSDK_ZombieManager_SpawnTank");
-	return SDKCall(g_hSDK_ZombieManager_SpawnTank, g_pZombieManager, vPos, vAng);
+	int tank = SDKCall(g_hSDK_ZombieManager_SpawnTank, g_pZombieManager, vPos, vAng);
+
+	if( forced ) StoreToAddress(g_pZombieManager_SpawnTank + view_as<Address>(g_iOff_ZombieManager_SpawnTank), 0x78, NumberType_Int8); // Unpatch director blocking spawning
+
+	return tank;
 }
 
 int Native_ZombieManager_SpawnSpecial(Handle plugin, int numParams) // Native "L4D2_SpawnSpecial"
@@ -4407,7 +4419,7 @@ int Native_CNavArea_GetElevator(Handle plugin, int numParams) // Native "L4D_Nav
 	return -1;
 }
 
-int Native_CNavArea_GetLadder(Handle plugin, int numParams) // Native "L4D_GetNavArea_GetLadder"
+int Native_CNavArea_GetLadder(Handle plugin, int numParams) // Native "L4D_NavArea_GetLadder"
 {
 	int entity, count, total;
 	Address basePtr, ladderPtr;
@@ -6368,7 +6380,7 @@ int Native_CDirectorVersusMode_EndVersusModeRound(Handle plugin, int numParams) 
 	bool countSurvivors = GetNativeCell(1);
 
 	//PrintToServer("#### CALL g_hSDK_CDirectorVersusMode_EndVersusModeRound");
-	SDKCall(g_hSDK_CDirectorVersusMode_EndVersusModeRound, g_pDirector, countSurvivors);
+	SDKCall(g_hSDK_CDirectorVersusMode_EndVersusModeRound, g_pVersusMode, countSurvivors);
 
 	return 0;
 }

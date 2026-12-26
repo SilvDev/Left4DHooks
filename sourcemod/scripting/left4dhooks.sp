@@ -18,8 +18,8 @@
 
 
 
-#define PLUGIN_VERSION		"1.175"
-#define PLUGIN_VERLONG		1175
+#define PLUGIN_VERSION		"1.176"
+#define PLUGIN_VERLONG		1176
 
 #define DEBUG				0
 // #define DEBUG			1	// Prints addresses + detour info (only use for debugging, slows server down).
@@ -350,6 +350,10 @@ Address g_pCTerrorPlayer_RoundRespawn;
 int g_iOff_RespawnPlayer;
 int g_iSize_RespawnPlayer;
 int g_iByte_RespawnPlayer;
+
+Address g_pZombieManager_SpawnTank;
+int g_iOff_ZombieManager_SpawnTank;
+
 // int g_iOff_m_iClrRender; // NULL PTR - METHOD (kept for demonstration)
 // int ClearTeamScore_A;
 // int ClearTeamScore_B;
@@ -863,8 +867,30 @@ void Event_EnteredStartArea(Event event, const char[] name, bool dontBroadcast)
 
 void Event_LeftStartArea(Event event, const char[] name, bool dontBroadcast)
 {
-	int client = GetClientOfUserId(event.GetInt("userid"));
-	g_bCheckpointFirst[client] = false;
+	int client = event.GetInt("userid");
+	if( client )
+	{
+		client = GetClientOfUserId(client);
+		if( client )
+		{
+			Address navArea = L4D_GetLastKnownArea(client);
+			if ( navArea != Address_Null )
+			{
+				bool stillInCheckpoint = (L4D_GetNavArea_SpawnAttributes(navArea) & NAV_SPAWN_CHECKPOINT) != 0;
+
+				if ( !stillInCheckpoint )
+				{
+					g_bCheckpointFirst[client] = false;
+					g_bCheckpointLast[client] = false;
+				}
+			}
+			else
+			{
+				g_bCheckpointFirst[client] = false;
+				g_bCheckpointLast[client] = false;
+			}
+		}
+	}
 }
 
 void Event_EnteredCheckpoint(Event event, const char[] name, bool dontBroadcast)

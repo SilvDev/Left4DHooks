@@ -2148,6 +2148,18 @@
 				}
 			}
 
+			"ZombieManager::SpawnTank::Address"
+			{
+				"windows"
+				{
+					"signature" "ZombieManager::SpawnTank"
+				}
+				"linux"
+				{
+					"signature" "ZombieManager::SpawnTank"
+				}
+			}
+
 			// Used for dynamic searching of memory address for SDKCall
 			"Molotov_StrFind"
 			{
@@ -2268,7 +2280,7 @@
 				"windows"	"28"
 			}
 
-            // IVEngineServer PVS functions
+			// IVEngineServer PVS functions
 			"IVEngineServer::GetClusterForOrigin"
 			{
 				"linux"		"12"
@@ -2442,6 +2454,12 @@
 			{
 				"windows"	"16"
 				"linux"		"17"
+			}
+
+			"ZombieManager::SpawnTank::Offset"
+			{
+				"windows"	"19"
+				"linux"		"26"
 			}
 
 			"MobSpawnTimer"
@@ -3531,8 +3549,8 @@
 				/* ? ? ? ? ? 45 08 53 56 57 50 8B D9 E8 ? ? ? ? 8B F8 8B */
 				/* Search: "IsCompletelyVisibleToTeam" - call is 3rd below */
 
-                // "windows"   "\x55\x8B\xEC\x51\x8B\x45\x08\x53\x56\x57\x50\x8B\xD9\xE8\x2A\x2A\x2A\x2A\x8B\xF8\x8B\x17\x8B\x82\x50\x03\x00\x00\x33\xF6\x83\xC4\x04\x8B\xCF\x89\x75\xFC\xFF\xD0"
-                /* 55 8B EC 51 8B 45 08 53 56 57 50 8B D9 E8 ? ? ? ? 8B F8 8B 17 8B 82 50 03 00 00 33 F6 83 C4 04 8B CF 89 75 FC FF D0 */
+				// "windows"   "\x55\x8B\xEC\x51\x8B\x45\x08\x53\x56\x57\x50\x8B\xD9\xE8\x2A\x2A\x2A\x2A\x8B\xF8\x8B\x17\x8B\x82\x50\x03\x00\x00\x33\xF6\x83\xC4\x04\x8B\xCF\x89\x75\xFC\xFF\xD0"
+				/* 55 8B EC 51 8B 45 08 53 56 57 50 8B D9 E8 ? ? ? ? 8B F8 8B 17 8B 82 50 03 00 00 33 F6 83 C4 04 8B CF 89 75 FC FF D0 */
 				/* Signature thanks to "zyiks" */
 			}
 

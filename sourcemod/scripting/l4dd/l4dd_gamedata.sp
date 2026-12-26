@@ -2984,6 +2984,12 @@ void LoadGameData()
 
 	if( g_bLeft4Dead2 )
 	{
+		// Patch to allow "L4D2_SpawnTank" to work even when director blocks spawning
+		g_pZombieManager_SpawnTank = hGameData.GetAddress("ZombieManager::SpawnTank::Address");
+		ValidateAddress(g_pZombieManager_SpawnTank, "ZombieManager::SpawnTank::Address", true);
+		g_iOff_ZombieManager_SpawnTank = hGameData.GetOffset("ZombieManager::SpawnTank::Offset");
+		ValidateOffset(g_iOff_ZombieManager_SpawnTank, "ZombieManager::SpawnTank::Offset");
+
 		g_iOff_AddonEclipse1 = hGameData.GetOffset("AddonEclipse1");
 		ValidateOffset(g_iOff_AddonEclipse1, "AddonEclipse1");
 		g_iOff_AddonEclipse2 = hGameData.GetOffset("AddonEclipse2");
@@ -3109,8 +3115,8 @@ void LoadGameData()
 	PrintToServer("SetupNotifyTime = %d", g_iOff_m_iSetupNotifyTime);
 
 	for( int i = 0; i < sizeof(L4D2CountdownTimer_Offsets); i++ )		PrintToServer("L4D2CountdownTimer_Offsets[%d] == %d", i, L4D2CountdownTimer_Offsets[i]);
-	for( int i = 0; i < sizeof(L4D2IntervalTimer_Offsets); i++ )		PrintToServer("L4D2IntervalTimer_Offsets[%d] == %d", i, L4D2IntervalTimer_Offsets[i]);
-	for( int i = 0; i < sizeof(L4D2IntWeapon_Offsets); i++ )			PrintToServer("L4D2IntWeapon_Offsets[%d] == %d", i, L4D2IntWeapon_Offsets[i]);
+	for( int i = 0; i < sizeof(L4D2IntervalTimer_Offsets); i++ )			PrintToServer("L4D2IntervalTimer_Offsets[%d] == %d", i, L4D2IntervalTimer_Offsets[i]);
+	for( int i = 0; i < sizeof(L4D2IntWeapon_Offsets); i++ )				PrintToServer("L4D2IntWeapon_Offsets[%d] == %d", i, L4D2IntWeapon_Offsets[i]);
 	for( int i = 0; i < sizeof(L4D2FloatWeapon_Offsets); i++ )			PrintToServer("L4D2FloatWeapon_Offsets[%d] == %d", i, L4D2FloatWeapon_Offsets[i]);
 
 	if( g_bLeft4Dead2 )

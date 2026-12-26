@@ -336,8 +336,8 @@
 						"type"	"vectorptr"
 					}
 				}
-			}			
-			
+			}
+
 			"L4DD::ZombieManager::SpawnTank_Area"
 			{
 				"signature"		"ZombieManager::SpawnTank_Area"
@@ -1566,7 +1566,7 @@
 				"windows"	"28"
 			}
 
-            // IVEngineServer PVS functions
+			// IVEngineServer PVS functions
 			"IVEngineServer::GetClusterForOrigin"
 			{
 				"linux"		"11"
@@ -2294,7 +2294,6 @@
 				"library"	"server"
 				"linux"		"@_ZNK13TerrorNavArea26IsPotentiallyVisibleToTeamEi"
 				"windows"	""
-				/*  */
 				/* Cannot find on Windows because it's not being called from anywhere */
 			}
 
@@ -2769,7 +2768,7 @@
 				"windows"	"\x2A\x2A\x2A\x2A\x2A\x2A\xE8\x2A\x2A\x2A\x2A\x8B\x2A\x83\x2A\x2A\x85\x2A\x75\x2A\x5E\xC2\x2A\x2A\x8B\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x6A\x2A\x6A\x2A\x6A\x2A\x8B\x2A\xFF\x2A\x6A\x2A\x8B\x2A\xE8\x2A\x2A\x2A\x2A\x8B\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x2A\x05"
 				/* ? ? ? ? ? ? E8 ? ? ? ? 8B ? 83 ? ? 85 ? 75 ? 5E C2 ? ? 8B ? ? ? ? ? ? ? 6A ? 6A ? 6A ? 8B ? FF ? 6A ? 8B ? E8 ? ? ? ? 8B ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? 05 */
 			}
-			
+
 			// ZombieManager::SpawnTank(TerrorNavArea const*, QAngle const&)
 			"ZombieManager::SpawnTank_Area"
 			{
@@ -3338,7 +3337,6 @@
 			 * Search for string "Would change level, but not going to!\n" to find InfoChangelevel::StartChangeLevel
 			 * the function above string "map_transition" is InfoChangeLevel::SavingEntities
 			 */
-			/*  */
 			"InfoChangelevel::SaveEntities"
 			{
 				"library"	"server"
